@@ -4,7 +4,6 @@ import * as React from "react";
 import { useActionState } from "react";
 import {
   AlertCircle,
-  Calendar,
   Check,
   CheckCircle2,
   Github,
@@ -20,8 +19,9 @@ import {
 } from "@/app/actions/contact";
 import { siteConfig } from "@/config/site";
 import { Badge } from "@/components/ui/Badge";
-import { Button, buttonVariants } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { StrategyCallTrigger } from "@/components/sections/StrategyCallModal";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 
@@ -149,18 +149,12 @@ export function AgentQuoteFlow() {
                 <strong>{stack}</strong>
               </p>
               <div className="mt-4 border-t border-slate-200/80 pt-3 dark:border-slate-800/80">
-                <a
-                  href={siteConfig.calBookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    buttonVariants({ variant: "outline", size: "sm" }),
-                    "w-full"
-                  )}
-                >
-                  <Calendar className="h-3.5 w-3.5" />
-                  <span>Or Book a 15-Min Strategy Call</span>
-                </a>
+                <StrategyCallTrigger
+                  label="Or Book a 15-Min Strategy Call"
+                  variant="outline"
+                  size="sm"
+                  className="w-full"
+                />
               </div>
             </Card>
 

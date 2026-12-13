@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Calendar,
   QrCode,
   Sparkles,
   MessageSquare,
@@ -11,6 +10,7 @@ import {
 import { siteConfig } from "@/config/site";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
+import { StrategyCallTrigger } from "@/components/sections/StrategyCallModal";
 
 const deploymentSurfaces = [
   {
@@ -93,15 +93,11 @@ export function Hero() {
             >
               <span>Try the Live Demo</span>
             </Link>
-            <a
-              href={siteConfig.calBookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ variant: "ghost", size: "lg" })}
-            >
-              <Calendar className="h-4 w-4" />
-              <span>Book a Strategy Call</span>
-            </a>
+            <StrategyCallTrigger
+              label="Book a Strategy Call"
+              variant="ghost"
+              size="lg"
+            />
           </div>
         </div>
 
