@@ -3,50 +3,52 @@ export const siteConfig = {
   shortName: "etikoppa",
   domain: "etikoppa.in",
   url: "https://etikoppa.in",
-  tagline: "Digital Innovation. Intelligent Automation. Business Growth.",
+  tagline: "Mobile Apps Are Obsolete. Build Dynamic AI Agents Instead.",
   description:
-    "etikoppa Inc. is an AI-first parent technology holding company and digital services house headquartered in Hyderabad, building intelligent SaaS verticals and enterprise automation platforms.",
+    "etikoppa Inc. builds custom Dynamic UI AI Agents and Generative UI experiences (web, QR codes, WhatsApp, and AR/VR spatial surfaces) that replace bloated mobile apps with instant, intent-driven interfaces.",
   hq: "Hyderabad, India",
   email: "hello@etikoppa.in",
+  calBookingUrl: "https://cal.com/etikoppa/strategy-call",
   githubOrg: "https://github.com/etikoppa",
   githubRepo: "https://github.com/etikoppa/etikoppa-web",
-  ogImage: "/og-image.png",
+  ogImage: "/opengraph-image",
   navLinks: [
-    { label: "Verticals", href: "/#verticals" },
-    { label: "Solutions", href: "/#solutions" },
-    { label: "Philosophy", href: "/#philosophy" },
-    { label: "About", href: "/#about" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Live Demo", href: "/#demo" },
+    { label: "Why Agents", href: "/#comparison" },
+    { label: "Services", href: "/#solutions" },
+    { label: "Architecture", href: "/#architecture" },
+    { label: "ROI", href: "/#roi" },
+    { label: "Get Quote", href: "/#contact" },
   ],
   mission:
-    "To empower businesses of every scale with accessible, intelligent, and innovative digital solutions that simplify complexity and unlock new opportunities.",
+    "To replace rigid, high-friction mobile apps with intelligent Dynamic UI AI Agents that assemble the exact interface each customer needs in milliseconds.",
   vision:
-    "To build an interconnected digital ecosystem where businesses can operate smarter, grow faster, and innovate continuously.",
+    "To power an interconnected agentic web where every QR code, link, chat thread, and AR/VR surface delivers personalized software on demand.",
   principles: [
     {
-      title: "Innovation First",
+      title: "Zero-Install First",
       description:
-        "Continuously explore better ways to solve real-world problems with modern AI and cloud primitives.",
+        "Eliminate App Store drop-offs with instant web, QR, WhatsApp, and spatial entry points.",
     },
     {
-      title: "Automation Driven",
+      title: "Schema-Safe GenUI",
       description:
-        "Eliminate repetitive operational work through intelligent workflows and autonomous agents.",
+        "LLMs emit strictly validated JSON schemas (A2UI / Vercel AI SDK) mapped to brand-approved UI components.",
     },
     {
-      title: "Business Focused",
+      title: "Sub-Second Streaming",
       description:
-        "Engineer every product and engagement around measurable commercial outcomes and ROI.",
+        "Edge-first architecture engineered for <800ms UI streaming latency and 100% Lighthouse scores.",
     },
     {
-      title: "Scalable by Design",
+      title: "AR/VR Spatial Ready",
       description:
-        "Architect modular, edge-ready systems that grow effortlessly from startup to enterprise scale.",
+        "Progressive WebXR and 3D product previews built into the same component catalog without native bloat.",
     },
     {
-      title: "Customer Centric",
+      title: "Conversion Obsessed",
       description:
-        "Prioritize clarity, speed, reliability, and intuitive experiences across every touchpoint.",
+        "Every dynamic carousel, size selector, booking grid, and UPI/card checkout is tuned for revenue.",
     },
   ],
 } as const;

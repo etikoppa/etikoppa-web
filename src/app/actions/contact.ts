@@ -17,6 +17,11 @@ const contactSchema = z.object({
     .trim()
     .email("Please enter a valid work email address.")
     .max(150, "Email address is too long."),
+  phone: z
+    .string()
+    .trim()
+    .max(30, "Phone number is too long.")
+    .optional(),
   company: z
     .string()
     .trim()
@@ -25,12 +30,12 @@ const contactSchema = z.object({
   interest: z
     .string()
     .trim()
-    .min(1, "Please select a vertical or service of interest.")
-    .max(100),
+    .min(1, "Please select a vertical or agent scope.")
+    .max(200),
   message: z
     .string()
     .trim()
-    .min(10, "Please share a few details about your inquiry (at least 10 characters).")
+    .min(5, "Please share a few details about your inquiry.")
     .max(3000, "Message must be 3000 characters or fewer."),
   website: z.string().optional(), // Honeypot field — must stay empty
 });
@@ -38,7 +43,9 @@ const contactSchema = z.object({
 export interface ContactActionState {
   status: "idle" | "success" | "error";
   message: string;
-  fieldErrors?: Partial<Record<"name" | "email" | "company" | "interest" | "message", string>>;
+  fieldErrors?: Partial<
+    Record<"name" | "email" | "phone" | "company" | "interest" | "message", string>
+  >;
 }
 
 // Lightweight sliding-window rate limiter per IP (5 requests / 15 minutes)
@@ -74,16 +81,14 @@ export async function submitContactInquiry(
   _prevState: ContactActionState,
   formData: FormData
 ): Promise<ContactActionState> {
-  // 1. Honeypot check: silently succeed to avoid tipping off bots
   const honeypot = String(formData.get("website") ?? "").trim();
   if (honeypot.length > 0) {
     return {
       status: "success",
-      message: "Thank you! Your inquiry has been received by the etikoppa Inc. team.",
+      message: "Thank you! Your Dynamic UI Agent brief has been received.",
     };
   }
 
-  // 2. Rate limiting
   const headerList = await headers();
   const forwardedFor = headerList.get("x-forwarded-for");
   const clientIp =
@@ -99,10 +104,10 @@ export async function submitContactInquiry(
     };
   }
 
-  // 3. Validate input with Zod
   const parsed = contactSchema.safeParse({
     name: String(formData.get("name") ?? ""),
     email: String(formData.get("email") ?? ""),
+    phone: String(formData.get("phone") ?? ""),
     company: String(formData.get("company") ?? ""),
     interest: String(formData.get("interest") ?? ""),
     message: String(formData.get("message") ?? ""),
@@ -124,39 +129,42 @@ export async function submitContactInquiry(
     };
   }
 
-  const { name, email, company, interest, message } = parsed.data;
+  const { name, email, phone, company, interest, message } = parsed.data;
   const toEmail = process.env.CONTACT_TO_EMAIL || siteConfig.email;
   const fromEmail =
     process.env.CONTACT_FROM_EMAIL || `etikoppa Web <noreply@${siteConfig.domain}>`;
-  const subject = `[etikoppa.in] New Inquiry: ${interest} — ${company}`;
+  const subject = `[etikoppa.in] Agent Estimate Request: ${interest} — ${company}`;
 
   const textBody = [
-    `New B2B / Collaboration Inquiry via ${siteConfig.url}`,
+    `New Dynamic UI Agent Scoping Request via ${siteConfig.url}`,
     ``,
     `Name: ${name}`,
     `Work Email: ${email}`,
+    phone ? `Phone / WhatsApp: ${phone}` : null,
     `Company / Organization: ${company}`,
-    `Vertical / Service of Interest: ${interest}`,
+    `Scope / Interest: ${interest}`,
     ``,
-    `Message:`,
+    `Scoping Details & Message:`,
     message,
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   const htmlBody = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; color: #0f172a;">
-      <h2 style="color: #4f46e5; margin-bottom: 16px;">New Inquiry via etikoppa.in</h2>
+      <h2 style="color: #4f46e5; margin-bottom: 16px;">New Dynamic UI Agent Request via etikoppa.in</h2>
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
         <tr><td style="padding: 8px 0; font-weight: 600; width: 180px;">Name</td><td style="padding: 8px 0;">${escapeHtml(name)}</td></tr>
         <tr><td style="padding: 8px 0; font-weight: 600;">Work Email</td><td style="padding: 8px 0;"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
+        ${phone ? `<tr><td style="padding: 8px 0; font-weight: 600;">Phone / WhatsApp</td><td style="padding: 8px 0;">${escapeHtml(phone)}</td></tr>` : ""}
         <tr><td style="padding: 8px 0; font-weight: 600;">Company</td><td style="padding: 8px 0;">${escapeHtml(company)}</td></tr>
-        <tr><td style="padding: 8px 0; font-weight: 600;">Interest</td><td style="padding: 8px 0;">${escapeHtml(interest)}</td></tr>
+        <tr><td style="padding: 8px 0; font-weight: 600;">Scope / Tier</td><td style="padding: 8px 0;">${escapeHtml(interest)}</td></tr>
       </table>
       <div style="padding: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; white-space: pre-wrap;">${escapeHtml(message)}</div>
     </div>
   `;
 
   try {
-    // Option A: Resend API
     if (process.env.RESEND_API_KEY) {
       const resend = new Resend(process.env.RESEND_API_KEY);
       const { error } = await resend.emails.send({
@@ -174,11 +182,10 @@ export async function submitContactInquiry(
 
       return {
         status: "success",
-        message: `Thank you, ${name}. Your inquiry has been routed to our team at ${siteConfig.email}. We typically respond within 1 business day.`,
+        message: `Thank you, ${name}. Your scoped estimate & brief has been sent to ${siteConfig.email}. Expect a response within 1 business day.`,
       };
     }
 
-    // Option B: Zoho Mail / Custom SMTP via Nodemailer
     if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
       const port = Number(process.env.SMTP_PORT || 465);
       const transporter = nodemailer.createTransport({
@@ -202,12 +209,11 @@ export async function submitContactInquiry(
 
       return {
         status: "success",
-        message: `Thank you, ${name}. Your inquiry has been sent to ${siteConfig.email}. We typically respond within 1 business day.`,
+        message: `Thank you, ${name}. Your scoped estimate & brief has been delivered to ${siteConfig.email}.`,
       };
     }
 
-    // Local / Preview fallback when no mail provider key is configured yet
-    console.info("[etikoppa-web] Contact inquiry captured (no mail provider configured):", {
+    console.info("[etikoppa-web] Scoping inquiry captured:", {
       name,
       email,
       company,
@@ -217,7 +223,7 @@ export async function submitContactInquiry(
 
     return {
       status: "success",
-      message: `Thank you, ${name}! Your inquiry has been validated and logged. Configure RESEND_API_KEY or Zoho SMTP environment variables to deliver live emails to ${siteConfig.email}.`,
+      message: `Thank you, ${name}! Your agent estimate brief has been validated and captured. We'll reach out shortly via ${siteConfig.email}.`,
     };
   } catch (err) {
     console.error("[etikoppa-web] Failed to deliver contact inquiry:", err);

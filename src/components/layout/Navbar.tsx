@@ -264,7 +264,7 @@ export function Navbar() {
               "hidden sm:inline-flex"
             )}
           >
-            Partner With Us
+            Get Estimate
           </Link>
 
           <button
@@ -354,7 +354,7 @@ export function Navbar() {
                 "w-full"
               )}
             >
-              Partner With Us
+              Get Estimate
             </Link>
           </div>
         </div>

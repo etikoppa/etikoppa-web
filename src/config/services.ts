@@ -1,116 +1,76 @@
 export type ServiceIconKey =
-  | "bot"
+  | "zap"
   | "building"
-  | "shopping-bag"
-  | "users"
-  | "trending-up"
-  | "lightbulb";
+  | "refresh"
+  | "cube";
 
-export interface ServiceDivision {
+export interface ServiceOffering {
   id: string;
   title: string;
-  tagline: string;
+  badge: string;
+  timeline: string;
+  idealFor: string;
   description: string;
   icon: ServiceIconKey;
-  span: "wide" | "normal";
+  highlighted?: boolean;
   capabilities: string[];
-  relatedVerticalSlug?: string;
+  integrations: string[];
 }
 
-export const serviceDivisions: ServiceDivision[] = [
+export const serviceOfferings: ServiceOffering[] = [
   {
-    id: "ai-automation",
-    title: "AI & Intelligent Automation",
-    tagline: "Autonomous Workflows & Agents",
+    id: "starter-agent",
+    title: "Starter Agent",
+    badge: "Retail & Local Business",
+    timeline: "2–3 Weeks",
+    idealFor: "D2C Brands, Retail Stores, Restaurants & Clinics",
     description:
-      "Designing practical AI systems, custom agents, and automated operational pipelines that eliminate repetitive manual work across your organization.",
-    icon: "bot",
-    span: "wide",
+      "Pre-built Dynamic UI component catalog (product carousels, size/color swatches, booking calendars, UPI/card checkout) wired directly to your store or POS.",
+    icon: "zap",
     capabilities: [
-      "AI-powered business automation",
-      "Intelligent workflows & AI agents",
-      "Process automation & API integrations",
-      "AI-assisted business operations",
+      "In-store QR code & web-link instant launch",
+      "Dynamic product cards, filters & variant selectors",
+      "Interactive table/appointment booking & UPI checkout",
+      "WhatsApp & mobile-web omnichannel handoff",
     ],
-    relatedVerticalSlug: "reelsmith",
+    integrations: ["Shopify", "WooCommerce", "Razorpay / UPI", "Cal.com"],
   },
   {
-    id: "business-suite",
-    title: "Complete Business Suite",
-    tagline: "Unified ERP & Operations",
+    id: "custom-enterprise-agent",
+    title: "Custom Enterprise Agent",
+    badge: "Bespoke & Omnichannel",
+    timeline: "4–6 Weeks",
+    idealFor: "Enterprises, Multi-Brand Retailers & Innovation Teams",
     description:
-      "Integrated digital systems that bring core business operations, administration, and enterprise workflows under one cohesive roof.",
+      "Bespoke Generative UI design system, multi-agent orchestration, strict schema guardrails, and deep CRM/ERP integration across web, kiosks, and AR/VR.",
     icon: "building",
-    span: "normal",
+    highlighted: true,
     capabilities: [
-      "Business management & ERP systems",
-      "Enterprise workflow solutions",
-      "Operations & administration portals",
-      "Unified internal platforms",
+      "Custom React / Flutter GenUI & A2UI component library",
+      "Multi-agent routing with role-based permissions & audit logs",
+      "AR/VR spatial product preview & in-store kiosk mode",
+      "SOC2-ready schema validation & PCI-DSS payment widgets",
     ],
-    relatedVerticalSlug: "suite",
+    integrations: ["Salesforce", "SAP / Zoho", "Vercel AI SDK", "WebXR"],
   },
   {
-    id: "ecommerce",
-    title: "E-commerce Solutions",
-    tagline: "Modern Digital Commerce",
+    id: "app-to-agent-migration",
+    title: "App-to-Agent Migration",
+    badge: "Modernization",
+    timeline: "3–5 Weeks",
+    idealFor: "Teams Paying $50k+/yr to Maintain Native iOS/Android Apps",
     description:
-      "Creating fast, scalable storefronts with streamlined product catalogs, inventory sync, and reliable checkout & payment integrations.",
-    icon: "shopping-bag",
-    span: "normal",
+      "We audit your existing mobile app's top user journeys and convert them into a single lightweight Dynamic UI Agent—cutting maintenance by up to 75%.",
+    icon: "refresh",
     capabilities: [
-      "Custom storefront development",
-      "Product & inventory management",
-      "Order & payment integrations",
-      "Conversion-focused shopping UX",
+      "Full UX & API audit of legacy iOS/Android screens",
+      "Conversion of static menus into intent-driven UI flows",
+      "Unified backend API + single component catalog",
+      "Zero-downtime rollout via web links & lightweight wrappers",
     ],
-    relatedVerticalSlug: "commerce",
-  },
-  {
-    id: "crm",
-    title: "CRM & Customer Management",
-    tagline: "Pipelines & Revenue Intelligence",
-    description:
-      "Stronger customer relationships through intelligent pipeline management, lead automation, engagement workflows, and BI reporting.",
-    icon: "users",
-    span: "wide",
-    capabilities: [
-      "Customer relationship management",
-      "Sales pipeline & lead automation",
-      "Customer engagement workflows",
-      "Business intelligence & reporting",
-    ],
-    relatedVerticalSlug: "crm",
-  },
-  {
-    id: "digital-marketing",
-    title: "Digital Marketing",
-    tagline: "Growth & Campaign Automation",
-    description:
-      "Connecting businesses with high-intent customers through technical SEO, automated multi-channel campaigns, and measurable acquisition.",
-    icon: "trending-up",
-    span: "normal",
-    capabilities: [
-      "Technical SEO & online visibility",
-      "Marketing automation & campaigns",
-      "Data-driven growth strategies",
-      "Customer acquisition & retention",
-    ],
-  },
-  {
-    id: "innovation-tech",
-    title: "Innovation & Technology",
-    tagline: "R&D & Custom Engineering",
-    description:
-      "Exploring emerging technologies and turning ambitious product concepts into resilient, production-ready custom software.",
-    icon: "lightbulb",
-    span: "normal",
-    capabilities: [
-      "Applied research & development",
-      "Emerging technology integration",
-      "Custom full-stack software",
-      "Architecture & technology consulting",
-    ],
-    relatedVerticalSlug: "open-core",
+    integrations: ["Existing REST/GraphQL", "iOS/Android Wrappers", "SSO / OAuth"],
   },
 ];
+
+// Keep backwards-compatible export for Footer/sitemap references if needed
+export const serviceDivisions = serviceOfferings;

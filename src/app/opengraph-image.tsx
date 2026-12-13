@@ -52,16 +52,16 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           <div
             style={{
-              fontSize: "58px",
+              fontSize: "56px",
               fontWeight: 800,
               lineHeight: 1.1,
               letterSpacing: "-0.02em",
             }}
           >
-            Digital Innovation. Intelligent Automation. Business Growth.
+            Mobile Apps Are Obsolete. Build Dynamic AI Agents Instead.
           </div>
           <div style={{ fontSize: "24px", color: "#cbd5e1", maxWidth: "920px" }}>
-            Parent technology holding &amp; digital ecosystem hub • Hyderabad, India
+            Generative UI • QR &amp; Web Agents • AR/VR Spatial Commerce • Hyderabad, India
           </div>
         </div>
 
